@@ -304,5 +304,5 @@ include __DIR__ . '/includes/header.php';
         </div>
     </div>
 </section>
-ttt
+
 <?php include __DIR__ . '/includes/footer.php'; ?>

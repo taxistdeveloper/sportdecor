@@ -8,3 +8,18 @@ git push
 
 
 root@webstudiopro:/var/www/sportdecor_k_usr/data/www/sportdecor.kz#
+
+
+
+
+Самый быстрый способ (рекомендую)
+
+Выполни команду, которую предлагает Git:
+
+git config --global --add safe.directory /var/www/sportdecor_k_usr/data/www/sportdecor.kz
+
+Теперь снова попробуй:
+
+git pull
+
+Ошибка исчезнет.
