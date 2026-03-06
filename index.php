@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Главная страница
  * Home page
@@ -40,7 +41,7 @@ $reviews = $conn->query("SELECT * FROM reviews WHERE is_visible = 1 ORDER BY id 
 $gallery = $conn->query("SELECT * FROM gallery ORDER BY sort_order LIMIT 8")->fetch_all(MYSQLI_ASSOC);
 // Если галерея пуста - используем изображения товаров
 if (empty($gallery) && !empty($popularProducts)) {
-    $gallery = array_map(function($p) {
+    $gallery = array_map(function ($p) {
         return ['image' => $p['image'], 'title' => $p['name']];
     }, array_slice($popularProducts, 0, 8));
 }
@@ -87,7 +88,7 @@ include __DIR__ . '/includes/header.php';
                 </a>
             </div>
             <div class="relative lg:pl-8">
-                <?php 
+                <?php
                 $heroImage = !empty($popularProducts[0]['image']) ? getImageUrl($popularProducts[0]['image']) : BASE_URL . '/images/placeholder.svg';
                 ?>
                 <div class="relative group">
@@ -104,7 +105,9 @@ include __DIR__ . '/includes/header.php';
     </div>
     <!-- Декоративная волна -->
     <div class="absolute bottom-0 left-0 right-0 pointer-events-none">
-        <svg viewBox="0 0 1440 120" fill="white" class="w-full drop-shadow-lg"><path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,58.7C960,64,1056,64,1152,58.7C1248,53,1344,43,1392,37.3L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path></svg>
+        <svg viewBox="0 0 1440 120" fill="white" class="w-full drop-shadow-lg">
+            <path d="M0,64L48,69.3C96,75,192,85,288,80C384,75,480,53,576,48C672,43,768,53,864,58.7C960,64,1056,64,1152,58.7C1248,53,1344,43,1392,37.3L1440,32L1440,120L1392,120C1344,120,1248,120,1152,120C1056,120,960,120,864,120C768,120,672,120,576,120C480,120,384,120,288,120C192,120,96,120,48,120L0,120Z"></path>
+        </svg>
     </div>
 </section>
 
@@ -114,23 +117,23 @@ include __DIR__ . '/includes/header.php';
         <h2 class="text-3xl font-bold text-navy text-center mb-12"><?= e(t('section_categories')) ?></h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <?php foreach ($categories as $cat): ?>
-            <a href="<?= BASE_URL ?>/catalog.php?category=<?= e($cat['slug']) ?>" class="group block bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
-                <div class="aspect-[4/3] bg-gray-200 overflow-hidden">
-                    <?php if (!empty($cat['image'])): ?>
-                    <img src="<?= getImageUrl($cat['image'], 'categories') ?>" alt="<?= e($cat['name']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                    <?php else: ?>
-                    <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-navy to-navy-dark">
-                        <i class="fas fa-trophy text-6xl text-gold opacity-50"></i>
+                <a href="<?= BASE_URL ?>/catalog.php?category=<?= e($cat['slug']) ?>" class="group block bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition">
+                    <div class="aspect-[4/3] bg-gray-200 overflow-hidden">
+                        <?php if (!empty($cat['image'])): ?>
+                            <img src="<?= getImageUrl($cat['image'], 'categories') ?>" alt="<?= e($cat['name']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                        <?php else: ?>
+                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-navy to-navy-dark">
+                                <i class="fas fa-trophy text-6xl text-gold opacity-50"></i>
+                            </div>
+                        <?php endif; ?>
                     </div>
-                    <?php endif; ?>
-                </div>
-                <div class="p-6">
-                    <h3 class="text-xl font-semibold text-navy group-hover:text-gold transition"><?= e($cat['name']) ?></h3>
-                    <span class="inline-flex items-center gap-2 mt-2 text-gold font-medium">
-                        <?= e(t('link_more')) ?> <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
-                    </span>
-                </div>
-            </a>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-navy group-hover:text-gold transition"><?= e($cat['name']) ?></h3>
+                        <span class="inline-flex items-center gap-2 mt-2 text-gold font-medium">
+                            <?= e(t('link_more')) ?> <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                        </span>
+                    </div>
+                </a>
             <?php endforeach; ?>
         </div>
     </div>
@@ -142,26 +145,26 @@ include __DIR__ . '/includes/header.php';
         <h2 class="text-3xl font-bold text-navy text-center mb-12"><?= e(t('section_popular')) ?></h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <?php foreach ($popularProducts as $product): ?>
-            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group">
-                <a href="<?= BASE_URL ?>/product.php?slug=<?= e($product['slug']) ?>" class="block">
-                    <div class="aspect-square bg-gray-100 overflow-hidden">
-                        <?php if (!empty($product['image'])): ?>
-                        <img src="<?= getImageUrl($product['image']) ?>" alt="<?= e($product['name']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                        <?php else: ?>
-                        <div class="w-full h-full flex items-center justify-center">
-                            <i class="fas fa-image text-5xl text-gray-300"></i>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-xl transition group">
+                    <a href="<?= BASE_URL ?>/product.php?slug=<?= e($product['slug']) ?>" class="block">
+                        <div class="aspect-square bg-gray-100 overflow-hidden">
+                            <?php if (!empty($product['image'])): ?>
+                                <img src="<?= getImageUrl($product['image']) ?>" alt="<?= e($product['name']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                            <?php else: ?>
+                                <div class="w-full h-full flex items-center justify-center">
+                                    <i class="fas fa-image text-5xl text-gray-300"></i>
+                                </div>
+                            <?php endif; ?>
                         </div>
-                        <?php endif; ?>
-                    </div>
-                    <div class="p-4">
-                        <h3 class="font-semibold text-navy group-hover:text-gold transition"><?= e($product['name']) ?></h3>
-                        <p class="text-gold font-bold mt-2"><?= formatPrice($product['price']) ?></p>
-                        <span class="inline-flex items-center gap-2 mt-3 text-sm text-navy font-medium">
-                            <?= e(t('btn_order')) ?> <i class="fas fa-shopping-cart"></i>
-                        </span>
-                    </div>
-                </a>
-            </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-navy group-hover:text-gold transition"><?= e($product['name']) ?></h3>
+                            <p class="text-gold font-bold mt-2"><?= formatPrice($product['price']) ?></p>
+                            <span class="inline-flex items-center gap-2 mt-3 text-sm text-navy font-medium">
+                                <?= e(t('btn_order')) ?> <i class="fas fa-shopping-cart"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
             <?php endforeach; ?>
         </div>
         <div class="text-center mt-10">
@@ -225,21 +228,21 @@ include __DIR__ . '/includes/header.php';
     <div class="container mx-auto px-4">
         <h2 class="text-3xl font-bold text-navy text-center mb-12"><?= e(t('section_gallery')) ?></h2>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <?php 
+            <?php
             $galleryItems = !empty($gallery) ? $gallery : $popularProducts;
-            foreach (array_slice($galleryItems, 0, 8) as $item): 
+            foreach (array_slice($galleryItems, 0, 8) as $item):
                 $img = $item['image'] ?? 'placeholder.jpg';
                 $title = $item['title'] ?? $item['name'] ?? '';
             ?>
-            <div class="aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition group">
-                <?php if (!empty($img) && $img !== 'placeholder.jpg'): ?>
-                <img src="<?= getImageUrl($img) ?>" alt="<?= e($title) ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
-                <?php else: ?>
-                <div class="w-full h-full bg-gradient-to-br from-navy to-navy-dark flex items-center justify-center">
-                    <i class="fas fa-trophy text-4xl text-gold opacity-50"></i>
+                <div class="aspect-square rounded-lg overflow-hidden shadow-md hover:shadow-xl transition group">
+                    <?php if (!empty($img) && $img !== 'placeholder.jpg'): ?>
+                        <img src="<?= getImageUrl($img) ?>" alt="<?= e($title) ?>" class="w-full h-full object-cover group-hover:scale-110 transition duration-300">
+                    <?php else: ?>
+                        <div class="w-full h-full bg-gradient-to-br from-navy to-navy-dark flex items-center justify-center">
+                            <i class="fas fa-trophy text-4xl text-gold opacity-50"></i>
+                        </div>
+                    <?php endif; ?>
                 </div>
-                <?php endif; ?>
-            </div>
             <?php endforeach; ?>
         </div>
     </div>
@@ -251,20 +254,20 @@ include __DIR__ . '/includes/header.php';
         <h2 class="text-3xl font-bold text-navy text-center mb-12"><?= e(t('section_reviews')) ?></h2>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <?php foreach ($reviews as $review): ?>
-            <div class="bg-white rounded-xl p-6 shadow-md">
-                <div class="flex gap-1 text-gold mb-3">
-                    <?php for ($i = 0; $i < ($review['rating'] ?? 5); $i++): ?>
-                    <i class="fas fa-star"></i>
-                    <?php endfor; ?>
+                <div class="bg-white rounded-xl p-6 shadow-md">
+                    <div class="flex gap-1 text-gold mb-3">
+                        <?php for ($i = 0; $i < ($review['rating'] ?? 5); $i++): ?>
+                            <i class="fas fa-star"></i>
+                        <?php endfor; ?>
+                    </div>
+                    <p class="text-gray-600 mb-4"><?= e($review['text']) ?></p>
+                    <div>
+                        <p class="font-semibold text-navy"><?= e($review['author_name']) ?></p>
+                        <?php if (!empty($review['author_position'])): ?>
+                            <p class="text-sm text-gray-500"><?= e($review['author_position']) ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
-                <p class="text-gray-600 mb-4"><?= e($review['text']) ?></p>
-                <div>
-                    <p class="font-semibold text-navy"><?= e($review['author_name']) ?></p>
-                    <?php if (!empty($review['author_position'])): ?>
-                    <p class="text-sm text-gray-500"><?= e($review['author_position']) ?></p>
-                    <?php endif; ?>
-                </div>
-            </div>
             <?php endforeach; ?>
         </div>
     </div>
@@ -301,5 +304,5 @@ include __DIR__ . '/includes/header.php';
         </div>
     </div>
 </section>
-
+ttt
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -1,0 +1,10 @@
+Как обновлять сайт дальше
+
+Когда меняешь код:
+
+git add .
+git commit -m "update"
+git push
+
+
+root@webstudiopro:/var/www/sportdecor_k_usr/data/www/sportdecor.kz#
